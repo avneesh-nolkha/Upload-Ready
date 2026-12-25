@@ -53,11 +53,12 @@ async function describe(id) {
 }
 
 // Draw onto a canvas, cropping from the centre so the picture is never stretched.
-async function draw(blob, width, height) {
+// keepAll fits the whole picture inside the box and leaves white around it; otherwise it fills the box and crops.
+async function draw(blob, width, height, keepAll) {
   const bitmap = await createImageBitmap(blob);
   const w = width || bitmap.width;
   const h = height || bitmap.height;
-  const scale = Math.max(w / bitmap.width, h / bitmap.height);
+  const scale = (keepAll ? Math.min : Math.max)(w / bitmap.width, h / bitmap.height);
   const canvas = new OffscreenCanvas(w, h);
   const ctx = canvas.getContext('2d');
   ctx.fillStyle = '#fff'; // JPG has no transparency
@@ -257,7 +258,7 @@ const TOOLS = [
     }),
 
   tool('resize_image',
-    'Resize an image to an exact width and height, cropping from the centre. Creates a new file and leaves the original alone. Call before compress_to_size.',
+    'Resize an image to an exact width and height. A photo is cropped from the centre to fill it; a signature or document is never cropped, white space is added instead. Creates a new file and leaves the original alone. Call before compress_to_size.',
     {
       file_id: str('The file to resize.'),
       width: int('Target width in pixels.'),
@@ -270,9 +271,10 @@ const TOOLS = [
       positive(height, 'height');
       if (width > 6000 || height > 6000) throw new Error('Width and height must be 6000 or less.');
       if (!MIME[format] || format === 'pdf') throw new Error('"format" must be jpg, png or webp. To make a PDF, use convert_format.');
-      const canvas = await draw(source.blob, Math.round(width), Math.round(height));
+      const keepAll = source.tag !== 'photo'; // cutting off the end of a signature or a line of text would spoil it
+      const canvas = await draw(source.blob, Math.round(width), Math.round(height), keepAll);
       const blob = await canvas.convertToBlob({ type: MIME[format], quality: 0.95 });
-      const ref = await (await draw(source.ref || source.blob, Math.round(width), Math.round(height))).convertToBlob({ type: 'image/png' });
+      const ref = await (await draw(source.ref || source.blob, Math.round(width), Math.round(height), keepAll)).convertToBlob({ type: 'image/png' });
       return describe(addOutput(blob, source, ref));
     }),
 

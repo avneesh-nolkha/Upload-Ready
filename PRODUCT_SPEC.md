@@ -23,7 +23,7 @@ Your file is checked and fixed against the form's rules before you press Submit.
 |---|---|
 | Catch at the field | A card appears when a chosen file breaks a stated rule |
 | Convert | JPG, PNG, WebP and PDF, in both directions |
-| Fit to rules | Resize, compress to a KB limit, trim margins |
+| Fit to rules | Resize, compress to a KB limit, trim margins. Signatures and documents are never cropped |
 | Readability guard | Scores lost detail and shows a before/after slider |
 | Learns from rejection | Up to 3 attempts per field |
 | Saved documents | Star a document to keep it on this device |
