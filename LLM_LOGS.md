@@ -13,7 +13,7 @@ How this differs from a normal API call:
 - One agent answered all the queries of one example, so besides what each query carried it had also seen its earlier turns.
 - It wrote tool calls as JSON, which the relay put into the API's tool-call format.
 
-A test script chose the files, typed the requests and pressed **Attach** on the approval card.
+An automated test chose the files, typed the requests and pressed **Attach** on the approval card.
 
 Example 2 first ran with a version of `resize_image` that cropped to the new shape. In the Haiku run it cut off both
 ends of the signature, and the form and the readability score (100) did not notice. The tool now adds white space for
