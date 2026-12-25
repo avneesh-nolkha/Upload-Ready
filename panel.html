@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Upload Ready</title>
+  <script src="theme-init.js"></script>
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="panel.css">
+</head>
+<body>
+  <header>
+    <div class="brand"><img src="icons/logo.svg" alt=""><span>Upload Ready</span></div>
+    <div class="hdr-right">
+      <button id="theme" class="iconbtn" title="Switch light or dark" aria-label="Switch light or dark theme">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 7a5 5 0 0 1 0 10z" fill="currentColor" stroke="none"/><path d="M12 1.8v2.4M12 19.8v2.4M1.8 12h2.4M19.8 12h2.4M4.8 4.8l1.7 1.7M17.5 17.5l1.7 1.7M4.8 19.2l1.7-1.7M17.5 6.5l1.7-1.7"/></svg>
+      </button>
+      <button id="logsbtn" class="iconbtn" title="Logs" aria-label="LLM logs">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v5h5M8.5 12.5h7M8.5 16.5h7"/></svg>
+      </button>
+      <button id="gear" class="iconbtn" title="Settings" aria-label="Settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.35a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.65 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H9a1.7 1.7 0 0 0 1-1.56V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1.03 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9a1.7 1.7 0 0 0 1.56 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="v-home">
+    <section id="welcome" class="welcome" hidden>
+      <h2>Uploads that pass the first time</h2>
+      <p>Your photos, signatures and documents, resized or converted to each form’s rules, then attached after you say yes.</p>
+      <button id="welcome-btn" class="btn primary big">Add your API key</button>
+      <p class="small">Google Gemini has a free one.</p>
+    </section>
+
+    <div class="lbl">This page <button id="rescan" class="linkbtn">Rescan</button></div>
+    <div id="fields"></div>
+    <p id="nofields" class="empty">Looking for upload fields…</p>
+    <button id="fixall" class="btn primary big" hidden></button>
+
+    <div class="lbl">My documents <span class="opt">☆ keeps one for next time</span></div>
+    <div id="docs" class="docs"></div>
+    <input id="picker" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/bmp,application/pdf" multiple hidden>
+
+    <section id="activity" hidden>
+      <div class="lbl">Agent activity <button id="savelogs" class="linkbtn">Save logs</button></div>
+      <div id="chain" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <main id="v-settings" hidden>
+    <div class="title-row"><button id="back" class="linkbtn">← Back</button><h2>Settings</h2></div>
+
+    <div class="lbl">AI model</div>
+    <div class="panel">
+      <div class="field-head"><label for="apiKey">API key</label><span id="keyStatus" class="status" role="status"></span></div>
+      <div class="inline"><input id="apiKey" type="password" autocomplete="off" spellcheck="false" placeholder="Paste your API key"><button id="show" class="btn small">Show</button></div>
+      <p id="detected" class="small ok-text"></p>
+      <label for="provider">Service</label>
+      <select id="provider"></select>
+      <div id="baseUrlRow" hidden><label for="baseUrl">Base URL</label><input id="baseUrl" type="url" placeholder="https://example.com/v1"></div>
+      <label for="model">Model</label>
+      <select id="model"></select>
+      <input id="customModel" type="text" placeholder="Type the model name, then press Enter" spellcheck="false" hidden>
+      <button id="test" class="btn">Test connection</button>
+    </div>
+
+    <details class="panel">
+      <summary>How do I get an API key?</summary>
+      <p><b>Google Gemini</b> (free): <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>, then Create API key.</p>
+      <p><b>OpenRouter</b> (has free models): <a href="https://openrouter.ai/keys" target="_blank" rel="noopener">openrouter.ai/keys</a></p>
+      <p><b>Groq</b> (free plan): <a href="https://console.groq.com/keys" target="_blank" rel="noopener">console.groq.com/keys</a></p>
+      <p><b>Claude</b>: <a href="https://console.anthropic.com" target="_blank" rel="noopener">console.anthropic.com</a></p>
+      <p><b>Grok</b>: <a href="https://console.x.ai" target="_blank" rel="noopener">console.x.ai</a></p>
+      <p class="small">Paste any of them above. The service is worked out from how the key starts.</p>
+    </details>
+
+    <div class="lbl">Appearance</div>
+    <div class="seg" id="theme-seg"><button data-theme="light">Light</button><button data-theme="dark">Dark</button></div>
+
+    <div class="lbl">Saved documents</div>
+    <div class="panel row-between"><span id="savedCount"></span><button id="erase" class="btn small danger">Erase all</button></div>
+
+    <p class="small">The AI receives your message, the page’s rules and messages, and each file’s type, size and dimensions. Never the images or their names. Keys and documents stay in this browser, unencrypted.</p>
+  </main>
+
+  <main id="v-logs" hidden>
+    <div class="title-row"><button id="logs-back" class="linkbtn">← Back</button><h2>Logs</h2></div>
+    <p class="small">Every run is saved here with its queries, model replies, tool calls and results.</p>
+    <div id="runs"></div>
+    <p id="noruns" class="empty">No runs yet. Fix a file and it will appear here.</p>
+    <button id="dlLogs" class="btn primary big"></button>
+    <div class="two"><button id="copyLogs" class="btn">Copy logs</button><button id="copyTable" class="btn">Copy tool table</button></div>
+    <p class="small">Read the file before you push it to GitHub: it includes text from the pages you used. It never includes your API key, images or file names.</p>
+    <button id="clearLogs" class="linkbtn">Delete all runs</button>
+  </main>
+
+  <footer id="composer">
+    <form id="composer-form">
+      <input id="query" type="text" autocomplete="off" placeholder="Ask for a change, like “photo under 30 KB”">
+      <button id="send" class="send" aria-label="Send">↑</button>
+    </form>
+    <div class="row-between"><button id="modelchip" class="modelchip" title="Change model"></button><button id="reset" class="linkbtn">New chat</button></div>
+  </footer>
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <script src="dom.js"></script>
+  <script src="llm.js"></script>
+  <script src="convert.js"></script>
+  <script src="tools.js"></script>
+  <script src="locker.js"></script>
+  <script src="rules.js"></script>
+  <script src="logs.js"></script>
+  <script src="activity.js"></script>
+  <script src="agent.js"></script>
+  <script src="settings.js"></script>
+  <script src="logs-view.js"></script>
+  <script src="panel.js"></script>
+</body>
+</html>

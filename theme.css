@@ -1,0 +1,3 @@
+/* Same family as Nook: warm paper in light, soft pastel in dark. */
+:root,:root[data-theme=light]{--bg:#faf7f2;--ink:#221f1b;--mute:#857c6e;--line:#e6dfd1;--card:#fff;--soft:#f3ece0;--accent:#c2552b;--accent-ink:#fff;--mint:#e0efe5;--mint-ink:#2f7d5b;--peach:#fbe6d3;--peach-ink:#9a4a1d;--sky:#e6eef6;--sky-ink:#3b6a94;--ok:#2f7d5b;--err:#b42318;--shadow:rgba(60,40,20,.14);color-scheme:light}
+:root[data-theme=dark]{--bg:#181723;--ink:#e9e7f7;--mute:#9a97b4;--line:#2f2d44;--card:#222135;--soft:#2a2840;--accent:#a8dcb9;--accent-ink:#12311f;--mint:#27413a;--mint-ink:#b7e8d1;--peach:#4a352c;--peach-ink:#f6c9ae;--sky:#27384e;--sky-ink:#bcdcfa;--ok:#7fd1ad;--err:#f08aa0;--shadow:rgba(0,0,0,.45);color-scheme:dark}
