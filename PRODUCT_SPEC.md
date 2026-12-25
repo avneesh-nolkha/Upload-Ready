@@ -70,4 +70,4 @@ Manifest V3, plain JavaScript with no build step, canvas for images, a small PDF
 - No HEIC photos or password-protected PDFs. Compressing a PDF turns its pages into pictures.
 - Merging several files into one PDF is not built.
 - Comparing details across documents (for example a date of birth mismatch) is not built.
-- Some sites block scripted attaching; use **Download** on the approval card instead.
+- Some sites do not let an extension attach a file; use **Download** on the approval card instead.
